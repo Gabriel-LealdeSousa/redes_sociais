@@ -36,7 +36,7 @@ class ImageCreateForm(forms.ModelForm):
         extension = url.rslit('.', 1)[1].lower()
         
         if extension not in valid_extensions:
-            raise = forms.ValidationError(
+            raise forms.ValidationError(
                 'A url fornecida não contém uma extensão válida'
             )
         return url

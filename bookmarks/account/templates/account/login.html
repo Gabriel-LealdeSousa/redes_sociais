@@ -5,9 +5,9 @@
 {% block content %}
 <h1>Conecte-se</h1>
     <p>Por favor, use o seguinte formulário para fazer login:</p>
-    <form method="post">
+    <form action="." method="post">
         {{ form.as_p }}
         {% csrf_token %}
-        <p><input type="submit" value="Log in"></p>
+        <p><input type="submit" value="Login"></p>
     </form>
 {% endblock %}

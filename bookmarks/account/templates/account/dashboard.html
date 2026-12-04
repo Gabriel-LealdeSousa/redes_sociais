@@ -4,10 +4,10 @@
 
 {% block content %}
     <h1>Painel de Controle</h1>
-    {% Com total_images_created=request.user.images_created.count %}
-    <p>Bem-vindo ao seu painel de controle. Voçê pode adicionar {{total_images}}.</p>
-        {% endwith %}
-    <p>Arraste o botão para a sua barra de favoritos para salvar nos favoritos.</p>
-    <a href="{% url 'edit' %}">Editar perfil</a> ou <a href="url 'password_change' %}">Alterar senha</a>.</p>
-    
+    {% with total_images_created=request.user.images_created.count %}
+        <p>Bem-vindo ao seu painel de controle. Você salvou {{ total_images_created }} imagem{{ total_images_created|pluralize:"ns" }}.</p>
+    {% endwith %}
+    <p>Arraste o botão abaixo para a sua barra de favoritos para salvar imagens de outros sites:</p>
+    <p><a href="javascript:{% include 'bookmarklet_launcher.js' %}" class="button">Bookmark it</a></p>
+    <p>Você também pode <a href="{% url 'edit' %}">editar seu perfil</a> ou <a href="{% url 'password_change' %}">alterar sua senha</a>.</p>
 {% endblock %}

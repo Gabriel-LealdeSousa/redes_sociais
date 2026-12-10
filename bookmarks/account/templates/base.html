@@ -14,7 +14,7 @@
                     <a href="{% url 'dashboard' %}">Painel de Controle</a>
                 </li>
                 <li {% if section == "images" %}class="selected"{% endif %}>
-                    <a href="#">Imagens</a>
+                    <a href="{% url 'images:list' %}">Imagens</a>
                 </li>
                 <li {% if section == "people" %}class="selected"{% endif %}>
                     <a href="#">Pessoas</a>
@@ -35,10 +35,6 @@
         </span>
     </div>
 
-    <div id="content">
-        {% block content %}
-        {% endblock %}
-    </div>
     {% if messages %}
         <ul class="messages">
             {% for message in messages %}
@@ -47,5 +43,19 @@
         </ul>
     {% endif %}
 
+    <div id="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <script src="//cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+    <script>
+        const csrftoken = Cookies.get('csrftoken');
+        document.addEventListener('DOMContentLoaded', (event) => {
+            // DOM carregado
+            {% block domready %}
+            {% endblock %}
+        });
+    </script>
 </body>
 </html>

@@ -49,6 +49,28 @@ class="like button">
     .addEventListener('click', function(e){
         e.preventDefault();
         var likeButton = this;
+      //add corpo de requisição
+      var formData = new FormData();
+      formData.append('id' ,likeButton.dataset.id);
+      formData.append('action', likeButton.dataset.action);
+      options['body'] = formData;
+      //Requesição HTTP
+      fetch(url, options)
+      .then(response => response.Json())
+      .then(Data => {
+    if (Data['status'] === 'ok'){
+      var previousAction = likeButton.dataset.action;
+
+      //Botão de ação like e deslike
+      likeButton.dataset.action = action;
+      likeButton.innerHTML = action;
+
+      //Atualização do contador de like da imagem
+      var likeCount = document.querySelector('span.count  .total_likes');
+      var total_likes = parseInt(likeCount.innerHTML);
+      likeCount.innerHTML = previousAction === 'like' ? total_likes;
+    }
+      })
     });
     
   {% endwith %}

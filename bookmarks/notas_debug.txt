@@ -1,0 +1,23 @@
+# Notas de depuração
+
+_Bancos excluidos sqlite3 
+_Atualização requirements e bibliotecas.
+_Atualização do certificado.
+_Reiniciado todas as migrações, banco zerado.
+_Reiniciado e autenticado o https via certificado localhost
+
+# Lembretes
+
+- VERIFICAR BOTOES JSCRIPT
+- VERIFICAR TODOS VIEWS
+- VERIFICAR TODAS ROTAS
+- VERIFICAR CONFIGURAÇÕES E BIBLIOTECAS
+- VERIFICAR TODAS AS CONFIGURAÇÕES E TUDO E GARANTIR VERACIDADE
+- ADD CSS GRAUND RESPONSIVO and CORES
+
+
+
+
+#Pendências
+
+-FAZER MIGRAÇÕES BANCOS DE DADOS

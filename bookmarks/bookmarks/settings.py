@@ -123,6 +123,17 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+SECURE_SSL_REDIRECT = True
+
+SESSION_COOKIE_SECURE = True
+
+CSRF_COOKIE_SECURE = True
+
+SECURE_HSTS_SECONDS = 31536000
+
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+
+SECURE_HSTS_PRELOAD = True
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -153,3 +164,19 @@ if DEBUG:
     import mimetypes
     mimetypes.add_type('application/javascript', '.js', True)
     mimetypes.add_type('text/css', '.css', True)
+
+# HTTPS local - desenvolvimento
+# Verifica se o modo DEBUG está desativado (False).
+# Ou seja, se o projeto estiver em ambiente de produção.
+if DEBUG:
+    # Redireciona automaticamente as requisições HTTP para HTTPS.
+    # Isso garante que a comunicação com o servidor seja criptografada.
+    SECURE_SSL_REDIRECT = False
+
+    # Faz com que o cookie de sessão seja enviado somente por HTTPS.
+    # Ajuda a proteger a sessão do usuário contra interceptações
+    SESSION_COOKIE_SECURE = True
+
+    # Faz com que o cookie CSRF seja enviado somente por HTTPS.
+    # Ajuda a proteger contra o roubo do token CSRF.
+    CSRF_COOKIE_SECURE = True

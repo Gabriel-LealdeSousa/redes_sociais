@@ -7,26 +7,26 @@
   <a href="{{ image.image.url }}">
     <img src="{{ image.image.url }}" class="image-detail" style="width: 300px; height: auto;">
   </a>
-  {% with total_likes=image.users_like.count users_like=<image class="usr"></image>%}
+
+  {% with total_likes=image.users_like.count users_like=image.users_like.all %}
     <div class="image-info">
       <div>
         <span class="count">
         <span class="total">{{ total_likes }}</span>
-          {{ total_likes }} like{{ total_likes|pluralize }}
+          like{{ total_likes|pluralize }}
         </span>
-<a href="#" data-id="{{ image_id }}" data-action="{% if request %}"
-class="like button">
-    {% if request.user not in users_like %}
-    Like
-    {% else %}
-    Unlike
-    {% endif %}
-</a>
+        <a href="#" data-id="{{ image.id }}" data-action="{% if request.user in users_like %}unlike{% else %}like{% endif %}" class="like button">
+        {% if request.user not in users_like %}
+            Like
+          {% else %}
+            Unlike
+          {% endif %}
+        </a>
       </div>
       {{ image.description|linebreaks }}
     </div>
     <div class="image-likes">
-      {% for user in image.users_like.all %}
+      {% for user in users_like %}
         <div>
           {% if user.profile.photo %}
             <img src="{{ user.profile.photo.url }}">
@@ -34,44 +34,49 @@ class="like button">
           <p>{{ user.first_name }}</p>
         </div>
       {% empty %}
-        Nobody likes this image yet.
+        Ninguém gosta desta imagem ainda.
       {% endfor %}
     </div>
+  {% endwith %}
+{% endblock %}
 
 {% block domready %}
  const url = '{% url "images:like" %}';
+
  var options = {
     method: 'POST',
     headers:{'X-CSRFToken': csrftoken},
     mode: 'same-origin' 
- }
- document.querySelector('a.like')
-    .addEventListener('click', function(e){
+ };
+
+ document.querySelector('a.like').addEventListener('click', function(e){
         e.preventDefault();
         var likeButton = this;
+
       //add corpo de requisição
       var formData = new FormData();
       formData.append('id' ,likeButton.dataset.id);
       formData.append('action', likeButton.dataset.action);
       options['body'] = formData;
-      //Requesição HTTP
-      fetch(url, options)
-      .then(response => response.Json())
-      .then(Data => {
-    if (Data['status'] === 'ok'){
-      var previousAction = likeButton.dataset.action;
 
-      //Botão de ação like e deslike
+      //Requesição HTTP assíncrona
+      fetch(url, options)
+        .then(response => response.json())
+        .then(Data => {
+          if (Data['status'] === 'ok'){
+            var previousAction = likeButton.dataset.action;
+
+      // Alterna o texto e a ação do botão
+      var action = previousAction === 'like' ? 'unlike' : 'like';
       likeButton.dataset.action = action;
       likeButton.innerHTML = action;
 
-      //Atualização do contador de like da imagem
-      var likeCount = document.querySelector('span.count  .total_likes');
-      var total_likes = parseInt(likeCount.innerHTML);
-      likeCount.innerHTML = previousAction === 'like' ? total_likes;
+      //Atualiza do contador de likesna tela
+      var likeCount = document.querySelector('span.count .total');
+      var totalLikes = parseInt(likeCount.innerHTML);
+      likeCount.innerHTML = previousAction === 'like' ? totalLikes + 1 : totalLikes - 1;
     }
-      })
-    });
-    
-  {% endwith %}
+  });
+});
+  
 {% endblock %}

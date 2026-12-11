@@ -5,6 +5,15 @@ _Atualização requirements e bibliotecas.
 _Atualização do certificado.
 _Reiniciado todas as migrações, banco zerado.
 _Reiniciado e autenticado o https via certificado localhost
+_base.html Success
+_Esqueceu senha Success
+_Login, logout, outra senha Success
+_Editar perfil Success
+
+-Aplicação imagens:
+_Todo html de imagens completo e otimizado.
+_Botões javaScript suce
+
 
 # Lembretes
 

@@ -4,23 +4,27 @@
 
 {% block content %}
  <h1>Conecte-se</h1>
+
  {% if form.errors %}
     <p>
         Seu nome de usuário e senha não combinam.
         Por favor, tente novamente.
     </p>
 {% else %}
+
     <p>
-Por favor, utilize o formulário a seguir para fazer login.
+Por favor, utilize o formulário a seguir para fazer login na sua conta.
 Se você ainda não tem uma conta, <a href="{% url "register" %}">cadastre-se aqui</a>.
 </p>
 {% endif %}
+
     <div class="login-form">
         <form action="{% url 'login' %}" method="post">
             {{ form.as_p }}    
             {% csrf_token %}
             <input type="hidden" name="next" value="{{ next }}" />
             <p><input type="submit" value="Log in"></p>
+            
         </form>
         <p>
             <a href="{% url "password_reset" %}">

@@ -123,13 +123,13 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-SECURE_SSL_REDIRECT = True
+SECURE_SSL_REDIRECT = False #True
 
-SESSION_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = False #True
 
-CSRF_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = False #True
 
-SECURE_HSTS_SECONDS = 31536000
+SECURE_HSTS_SECONDS = 0
 
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 
@@ -175,8 +175,8 @@ if DEBUG:
 
     # Faz com que o cookie de sessão seja enviado somente por HTTPS.
     # Ajuda a proteger a sessão do usuário contra interceptações
-    SESSION_COOKIE_SECURE = True
+    SESSION_COOKIE_SECURE = False
 
     # Faz com que o cookie CSRF seja enviado somente por HTTPS.
     # Ajuda a proteger contra o roubo do token CSRF.
-    CSRF_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = False
